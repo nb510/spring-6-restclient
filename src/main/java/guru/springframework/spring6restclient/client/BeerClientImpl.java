@@ -38,7 +38,7 @@ public class BeerClientImpl implements BeerClient {
         RestClient client = restClientBuilder.build();
 
         return client.get()
-                .uri(uri -> uri.path(GET_BEER_BY_ID_PATH).build(beerId.toString()))
+                .uri(uri -> uri.path(GET_BEER_BY_ID_PATH).build(beerId))
                 .retrieve()
                 .body(BeerDTO.class);
     }
@@ -62,7 +62,15 @@ public class BeerClientImpl implements BeerClient {
 
     @Override
     public BeerDTO updateBeer(BeerDTO beerDto) {
-        return null;
+        RestClient client = restClientBuilder.build();
+
+        client.put()
+                .uri(uri -> uri.path(GET_BEER_BY_ID_PATH).build(beerDto.getId()))
+                .body(beerDto)
+                .retrieve()
+                .toBodilessEntity();
+
+        return getBeerById(beerDto.getId());
     }
 
     @Override
