@@ -35,7 +35,12 @@ public class BeerClientImpl implements BeerClient {
 
     @Override
     public BeerDTO getBeerById(UUID beerId) {
-        return null;
+        RestClient client = restClientBuilder.build();
+
+        return client.get()
+                .uri(uri -> uri.path(GET_BEER_BY_ID_PATH).build(beerId.toString()))
+                .retrieve()
+                .body(BeerDTO.class);
     }
 
     @Override
