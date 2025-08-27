@@ -2,11 +2,14 @@ package guru.springframework.spring6restclient.client;
 
 
 import guru.springframework.spring6restclient.model.BeerDTO;
+import guru.springframework.spring6restclient.model.BeerDTOPageImpl;
 import guru.springframework.spring6restclient.model.BeerStyle;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
 import java.util.UUID;
@@ -25,12 +28,37 @@ public class BeerClientImpl implements BeerClient {
 
     @Override
     public Page<BeerDTO> listBeers() {
-        return null;
+        return listBeers(null, null, null, null, null);
     }
 
     @Override
     public Page<BeerDTO> listBeers(String beerName, BeerStyle beerStyle, Boolean showInventory, Integer pageNumber, Integer pageSize) {
-        return null;
+        RestClient client = restClientBuilder.build();
+
+        UriComponentsBuilder uri = UriComponentsBuilder.fromPath(GET_BEER_PATH);
+        if (StringUtils.hasText(beerName)) {
+            uri.queryParam("beerName", beerName);
+        }
+        if (beerStyle != null) {
+            uri.queryParam("beerStyle", beerStyle);
+        }
+        if (beerStyle != null) {
+            uri.queryParam("beerStyle", beerStyle);
+        }
+        if (showInventory != null) {
+            uri.queryParam("showInventory", showInventory);
+        }
+        if (pageNumber != null) {
+            uri.queryParam("pageNumber", pageNumber);
+        }
+        if (pageSize != null) {
+            uri.queryParam("pageSize", pageSize);
+        }
+
+        return client.get()
+                .uri(uri.build().toUri())
+                .retrieve()
+                .body(BeerDTOPageImpl.class);
     }
 
     @Override
