@@ -75,6 +75,11 @@ public class BeerClientImpl implements BeerClient {
 
     @Override
     public void deleteBeer(UUID beerId) {
+        RestClient client = restClientBuilder.build();
 
+        client.delete()
+                .uri(uri -> uri.path(GET_BEER_BY_ID_PATH).build(beerId))
+                .retrieve()
+                .toBodilessEntity();
     }
 }
