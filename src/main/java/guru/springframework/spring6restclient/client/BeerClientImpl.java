@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.net.URI;
 import java.util.UUID;
 
 /**
@@ -39,7 +40,19 @@ public class BeerClientImpl implements BeerClient {
 
     @Override
     public BeerDTO createBeer(BeerDTO newDto) {
-        return null;
+        RestClient client = restClientBuilder.build();
+
+        URI location = client.post()
+                .uri(uri -> uri.path(GET_BEER_PATH).build())
+                .body(newDto)
+                .retrieve()
+                .toBodilessEntity()
+                .getHeaders()
+                .getLocation();
+
+        return client.get().uri(location)
+                .retrieve()
+                .body(BeerDTO.class);
     }
 
     @Override
